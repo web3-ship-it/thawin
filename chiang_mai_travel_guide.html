@@ -1,0 +1,802 @@
+---<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เที่ยวเชียงใหม่ - Chiang Mai Travel Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        cmGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            700: '#15803d',
+                            800: '#166534',
+                        },
+                        cmTeal: {
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Custom Glassmorphism Styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .glass-hero-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Smooth Transition */
+        .transition-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hide scrollbar for category filter on small screens */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-custom">
+                        <i class="fa-solid fa-mountain-sun text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight text-slate-800 block leading-none">CHIANG MAI</span>
+                        <span class="text-xs text-teal-600 font-medium tracking-widest uppercase">Travel Guide</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-slate-600 hover:text-teal-600 font-medium text-sm transition-custom">หน้าแรก</a>
+                    <a href="#about" class="text-slate-600 hover:text-teal-600 font-medium text-sm transition-custom">รู้จักเชียงใหม่</a>
+                    <a href="#destinations" class="text-slate-600 hover:text-teal-600 font-medium text-sm transition-custom">สถานที่เที่ยว</a>
+                    <a href="#food-cafes" class="text-slate-600 hover:text-teal-600 font-medium text-sm transition-custom">อาหาร & คาเฟ่</a>
+                    <a href="#tips" class="text-slate-600 hover:text-teal-600 font-medium text-sm transition-custom">คำแนะนำการเดินทาง</a>
+                    <a href="#plan" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-full font-medium text-sm shadow-sm hover:shadow-md transition-custom flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i> วางแผนเที่ยว
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-teal-600 focus:outline-none p-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#home" class="mobile-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-600 font-medium">หน้าแรก</a>
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-600 font-medium">รู้จักเชียงใหม่</a>
+            <a href="#destinations" class="mobile-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-600 font-medium">สถานที่เที่ยว</a>
+            <a href="#food-cafes" class="mobile-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-600 font-medium">อาหาร & คาเฟ่</a>
+            <a href="#tips" class="mobile-link block px-3 py-2 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-600 font-medium">คำแนะนำการเดินทาง</a>
+            <a href="#plan" class="mobile-link block text-center bg-teal-600 text-white px-5 py-2.5 rounded-lg font-medium mt-2">วางแผนเที่ยว</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section with Background View & Semi-transparent Overlay -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?q=80&w=2000&auto=format&fit=crop" 
+                 alt="Chiang Mai Mountain View" 
+                 class="w-full h-full object-cover object-center scale-105 animate-pulse" 
+                 style="animation-duration: 10s;"
+                 onerror="this.src='https://placehold.co/1920x1080/0f766e/ffffff?text=Chiang+Mai+View'">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-slate-900/50"></div>
+        </div>
+
+        <!-- Hero Content Card -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center my-12">
+            <div class="glass-hero-card p-8 sm:p-12 rounded-3xl text-white shadow-2xl border border-white/20">
+                <span class="inline-block bg-teal-500/30 text-teal-200 border border-teal-300/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wider mb-6 uppercase backdrop-blur-md">
+                    <i class="fa-solid fa-location-dot mr-1.5"></i> เวียงพิงค์ เมืองเหนือแห่งสายหมอก
+                </span>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+                    สัมผัสเสน่ห์ธรรมชาติ <br class="hidden sm:block"/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-200 via-emerald-200 to-amber-200">เมืองเชียงใหม่</span>
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
+                    ค้นพบความงดงามแห่งขุนเขา วัฒนธรรมล้านนาอันทรงคุณค่า รสชาติอาหารเหนือที่เป็นเอกลักษณ์ และคาเฟ่สุดชิคที่รอให้คุณมาสัมผัสด้วยตัวเอง
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#destinations" class="w-full sm:w-auto bg-teal-500 hover:bg-teal-600 text-white font-medium px-8 py-3.5 rounded-full shadow-lg hover:shadow-teal-500/30 transition-custom flex items-center justify-center gap-2">
+                        สำรวจสถานที่เที่ยว <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-medium px-8 py-3.5 rounded-full backdrop-blur-md border border-white/30 transition-custom flex items-center justify-center gap-2">
+                        ทำความรู้จักเชียงใหม่
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/70 text-center animate-bounce">
+            <a href="#about" aria-label="Scroll Down">
+                <i class="fa-solid fa-chevron-down text-xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section id="about" class="py-20 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Image Composition -->
+                <div class="relative">
+                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Wat Phra That Doi Suthep" 
+                             class="w-full h-[400px] object-cover"
+                             onerror="this.src='https://placehold.co/800x600/0f766e/ffffff?text=Doi+Suthep'">
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -right-6 w-2/3 h-48 bg-teal-100 rounded-3xl -z-0 hidden sm:block"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-amber-100 rounded-full -z-0 hidden sm:block blur-xl opacity-70"></div>
+                    
+                    <!-- Quick Stats Overlay Card -->
+                    <div class="absolute bottom-6 left-6 z-20 glass-card p-4 rounded-2xl shadow-lg border border-white/80 max-w-[220px]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-cloud-sun"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">สภาพอากาศ</p>
+                                <p class="text-sm font-semibold text-slate-800">เย็นสบายบนยอดดอย</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-leaf"></i> กุหลาบแห่งเมืองเหนือ
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        เชียงใหม่ <br/>
+                        <span class="text-teal-600">ศูนย์กลางแห่งวัฒนธรรมและธรรมชาติ</span>
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed font-light text-base">
+                        เชียงใหม่ เมืองที่ผสมผสานความร่วมสมัยเข้ากับประวัติศาสตร์อันยาวนานกว่า 700 ปีได้อย่างลงตัว ล้อมรอบด้วยทิวเขาสลับซับซ้อน อากาศบริสุทธิ์ วิถีชีวิตล้านนาอันเงียบสงบ ตลอดจนคาเฟ่สมัยใหม่ ร้านอาหารรสเลิศ และเทศกาลน่าตื่นตาตื่นใจ ทำให้เชียงใหม่เป็นจุดหมายปลายทางยอดนิยมของนักเดินทางทั่วโลก
+                    </p>
+
+                    <!-- Features Highlight Grid -->
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-custom">
+                            <i class="fa-solid fa-mountain text-2xl text-teal-600 mb-2"></i>
+                            <h3 class="font-semibold text-slate-800 text-sm">ยอดดอยสูงเสียดฟ้า</h3>
+                            <p class="text-xs text-slate-500 mt-1">สัมผัสทะเลหมอกและอากาศหนาวเย็นตลอดปี</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-custom">
+                            <i class="fa-solid fa-vihara text-2xl text-amber-500 mb-2"></i>
+                            <h3 class="font-semibold text-slate-800 text-sm">วัดวาอารามเก่าแก่</h3>
+                            <p class="text-xs text-slate-500 mt-1">สถาปัตยกรรมล้านนาอันทรงคุณค่า</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Search & Filter Bar -->
+    <section class="py-8 bg-white border-y border-slate-100 sticky top-20 z-40 shadow-sm backdrop-blur-md bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                
+                <!-- Category Buttons -->
+                <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar" id="category-filters">
+                    <button data-category="all" class="filter-btn active bg-teal-600 text-white px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-custom shadow-sm">
+                        <i class="fa-solid fa-border-all mr-1.5"></i> ทั้งหมด
+                    </button>
+                    <button data-category="nature" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-custom">
+                        <i class="fa-solid fa-tree mr-1.5 text-emerald-600"></i> ธรรมชาติ & ภูเขา
+                    </button>
+                    <button data-category="culture" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-custom">
+                        <i class="fa-solid fa-gopuram mr-1.5 text-amber-600"></i> วัฒนธรรม & วัด
+                    </button>
+                    <button data-category="food" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-custom">
+                        <i class="fa-solid fa-utensils mr-1.5 text-rose-500"></i> อาหาร & คาเฟ่
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="search-input" placeholder="ค้นหา tempat เที่ยว, คาเฟ่..." 
+                           class="w-full pl-10 pr-4 py-2 rounded-full bg-slate-100 border border-transparent focus:border-teal-500 focus:bg-white text-sm transition-custom outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Featured Destinations Section -->
+    <section id="destinations" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-teal-600 font-semibold text-xs tracking-widest uppercase">Popular Places</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-1">สถานที่ท่องเที่ยวยอดนิยม</h2>
+                <p class="text-slate-500 text-sm mt-2 font-light">ไฮไลท์ที่คุณไม่ควรพลาดเมื่อมาเยือนจังหวัดเชียงใหม่</p>
+            </div>
+
+            <!-- Destinations Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+                
+                <!-- Card 1: วัดพระธาตุดอยสุเทพ -->
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-custom border border-slate-100 group" data-category="culture">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=800&auto=format&fit=crop" 
+                             alt="วัดพระธาตุดอยสุเทพ" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f766e/ffffff?text=Wat+Doi+Suthep'">
+                        <span class="absolute top-4 left-4 bg-amber-500/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium shadow-md">
+                            <i class="fa-solid fa-gopuram mr-1"></i> วัฒนธรรม
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-800 text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 4.9
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition-custom">วัดพระธาตุดอยสุเทพราชวรวิหาร</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                            วัดคู่บ้านคู่เมืองเชียงใหม่ ตั้งอยู่บนยอดดอยสุเทพ พร้อมวิวพาโนรามามองเห็นตัวเมืองเชียงใหม่ได้รอบทิศ
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            <span><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> อ.เมืองเชียงใหม่</span>
+                            <a href="https://maps.google.com/?q=Wat+Phra+That+Doi+Suthep" target="_blank" class="text-teal-600 font-semibold hover:underline flex items-center gap-1">
+                                แผนที่ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: ดอยอินทนนท์ -->
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-custom border border-slate-100 group" data-category="nature">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?q=80&w=800&auto=format&fit=crop" 
+                             alt="อุทยานแห่งชาติดอยอินทนนท์" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f766e/ffffff?text=Doi+Inthanon'">
+                        <span class="absolute top-4 left-4 bg-emerald-600/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium shadow-md">
+                            <i class="fa-solid fa-tree mr-1"></i> ธรรมชาติ
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-800 text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 4.8
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition-custom">อุทยานแห่งชาติดอยอินทนนท์</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                            ยอดเขาที่สูงที่สุดในประเทศไทย อากาศเย็นสบายตลอดปี เส้นทางศึกษาธรรมชาติกิ่วแม่ปาน และพระมหาธาตุนภเมทนีดล
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            <span><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> อ.จอมทอง</span>
+                            <a href="https://maps.google.com/?q=Doi+Inthanon+National+Park" target="_blank" class="text-teal-600 font-semibold hover:underline flex items-center gap-1">
+                                แผนที่ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: ประตูท่าแพ -->
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-custom border border-slate-100 group" data-category="culture">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=80&w=800&auto=format&fit=crop" 
+                             alt="ประตูท่าแพ" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f766e/ffffff?text=Tha+Phae+Gate'">
+                        <span class="absolute top-4 left-4 bg-amber-500/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium shadow-md">
+                            <i class="fa-solid fa-gopuram mr-1"></i> วัฒนธรรม
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-800 text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 4.6
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition-custom">ประตูท่าแพ & ถนนคนเดิน</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                            แลนด์มาร์คอิฐสีส้มอันเป็นเอกลักษณ์ จุดถ่ายรูปนกพิราบสุดฮิต และถนนคนเดินวันอาทิตย์ที่คึกคักที่สุด
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            <span><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> อ.เมืองเชียงใหม่</span>
+                            <a href="https://maps.google.com/?q=Tha+Phae+Gate" target="_blank" class="text-teal-600 font-semibold hover:underline flex items-center gap-1">
+                                แผนที่ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: ม่อนแจ่ม -->
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-custom border border-slate-100 group" data-category="nature">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop" 
+                             alt="ม่อนแจ่ม" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f766e/ffffff?text=Mon+Jam'">
+                        <span class="absolute top-4 left-4 bg-emerald-600/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium shadow-md">
+                            <i class="fa-solid fa-tree mr-1"></i> ธรรมชาติ
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-800 text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 4.7
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition-custom">ม่อนแจ่ม (Mon Jam)</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                            ดอยสวยใกล้เมือง ชมสวนดอกไม้ตามฤดูกาล สัมผัสทะเลหมอกยามเช้า และที่พักสไตล์แกลมปิ้งสุดชิล
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            <span><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> อ.แม่ริม</span>
+                            <a href="https://maps.google.com/?q=Mon+Jam" target="_blank" class="text-teal-600 font-semibold hover:underline flex items-center gap-1">
+                                แผนที่ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: ป่าปงเปียง -->
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-custom border border-slate-100 group" data-category="nature">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800&auto=format&fit=crop" 
+                             alt="นาขั้นบันไดป่าปงเปียง" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f766e/ffffff?text=Pa+Pong+Piang'">
+                        <span class="absolute top-4 left-4 bg-emerald-600/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium shadow-md">
+                            <i class="fa-solid fa-tree mr-1"></i> ธรรมชาติ
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-800 text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 4.9
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition-custom">นาขั้นบันได ป่าปงเปียง</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                            นาขั้นบันไดที่สวยงามที่สุดในเมืองไทย ชมความเขียวขจีของต้นข้าวสลับกับทิวเขาสุดสายตา
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            <span><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> อ.แม่แจ่ม</span>
+                            <a href="https://maps.google.com/?q=Pa+Pong+Piang" target="_blank" class="text-teal-600 font-semibold hover:underline flex items-center gap-1">
+                                แผนที่ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: แม่กำปอง -->
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-custom border border-slate-100 group" data-category="nature">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=800&auto=format&fit=crop" 
+                             alt="หมู่บ้านแม่กำปอง" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-custom duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f766e/ffffff?text=Mae+Kampong'">
+                        <span class="absolute top-4 left-4 bg-emerald-600/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium shadow-md">
+                            <i class="fa-solid fa-tree mr-1"></i> ธรรมชาติ & วัฒนธรรม
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-800 text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 4.8
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-600 transition-custom">หมู่บ้านแม่กำปอง</h3>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                            หมู่บ้านเล็กๆ กลางหุบเขา สัมผัสวิถีชีวิตสโลว์ไลฟ์ ร้านกาแฟเก๋ๆ อากาศเย็นสบายตลอดทั้งปี
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            <span><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i> อ.แม่ออน</span>
+                            <a href="https://maps.google.com/?q=Mae+Kampong" target="_blank" class="text-teal-600 font-semibold hover:underline flex items-center gap-1">
+                                แผนที่ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Food & Cafe Culture Section -->
+    <section id="food-cafes" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-rose-500 font-semibold text-xs tracking-widest uppercase">Taste & Chill</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mt-1">อาหารเหนือ & คาเฟ่สุดชิค</h2>
+                    <p class="text-slate-500 text-sm mt-2 font-light">เติมเต็มการเดินทางด้วยรสชาติอร่อยและบรรยากาศสุดผ่อนคลาย</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <span class="inline-block bg-rose-50 text-rose-600 px-4 py-2 rounded-full text-xs font-medium">
+                        <i class="fa-solid fa-bowl-food mr-1"></i> Chiang Mai Culinary Highlights
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Food Item 1 -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100 hover:shadow-lg transition-custom group">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-custom">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">ข้าวซอยแม่สาย / ข้าวซอยคุณยาย</h3>
+                    <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                        ลิ้มลองข้าวซอยรสเข้มข้น น้ำแกงกลมกล่อม หอมเครื่องแกงล้านนาแท้ๆ มีให้เลือกทั้งไก่ เนื้อ และหมู
+                    </p>
+                    <span class="inline-block text-xs font-semibold text-rose-500 bg-rose-100/50 px-3 py-1 rounded-full">
+                        เมนูต้องห้ามพลาด!
+                    </span>
+                </div>
+
+                <!-- Food Item 2 -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100 hover:shadow-lg transition-custom group">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-custom">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">ขนมจีนน้ำเงี้ยว & ก๋วยเตี๋ยวอองตอง</h3>
+                    <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                        รสชาติเหนือแท้ดั้งเดิม น้ำเงี้ยวรสจัดจ้าน และเมนูอองตองต้มยำรสเด็ด บรรยากาศร้านตกแต่งสไตล์ร่วมสมัย
+                    </p>
+                    <span class="inline-block text-xs font-semibold text-amber-600 bg-amber-100/50 px-3 py-1 rounded-full">
+                        รสชาติล้านนาแท้
+                    </span>
+                </div>
+
+                <!-- Cafe Item 3 -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100 hover:shadow-lg transition-custom group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-custom">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">คาเฟ่ธรรมชาติ & ริมแม่น้ำปิง</h3>
+                    <p class="text-slate-500 text-sm font-light leading-relaxed mb-4">
+                        จิบกาแฟเมล็ดคุณภาพในบรรยากาศป่าเขาร่มรื่น เช่น สวนพฤกษศาสตร์สมเด็จพระนางเจ้าสิริกิติ์ หรือคาเฟ่ริมน้ำปิงสุดชิล
+                    </p>
+                    <span class="inline-block text-xs font-semibold text-teal-600 bg-teal-100/50 px-3 py-1 rounded-full">
+                        สายถ่ายรูปต้องชอบ
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Travel Tips & Best Time to Visit -->
+    <section id="tips" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Background Ambient Blur -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-teal-400 font-semibold text-xs tracking-widest uppercase">Travel Essentials</span>
+                <h2 class="text-3xl font-bold mt-1">ข้อแนะนำการเดินทาง & ฤดูกาลน่าเที่ยว</h2>
+                <p class="text-slate-400 text-sm mt-2 font-light">วางแผนทริปเชียงใหม่ของคุณให้สมบูรณ์แบบที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Season 1: Winter -->
+                <div class="glass-hero-card p-8 rounded-3xl border border-white/10 hover:border-teal-500/50 transition-custom">
+                    <div class="text-teal-400 text-3xl mb-4">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ฤดูหนาว (พ.ย. - ก.พ.)</h3>
+                    <p class="text-teal-300 text-xs font-medium mb-4">ช่วงเวลาไฮซีซั่นยอดนิยมที่สุด</p>
+                    <p class="text-slate-300 text-sm font-light leading-relaxed">
+                        อากาศหนาวเย็นสบาย อุณหภูมิบนยอดดอยอาจแตะ 0-10°C ชมดอกพญาเสือโคร่ง (ซากุระเมืองไทย) บานสะพรั่งทั่วเมือง
+                    </p>
+                </div>
+
+                <!-- Season 2: Rainy -->
+                <div class="glass-hero-card p-8 rounded-3xl border border-white/10 hover:border-emerald-500/50 transition-custom">
+                    <div class="text-emerald-400 text-3xl mb-4">
+                        <i class="fa-solid fa-cloud-showers-heavy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ฤดูฝน (พ.ค. - ต.ค.)</h3>
+                    <p class="text-emerald-300 text-xs font-medium mb-4">กรีนซีซั่น สดชื่น มีชีวิตชีวา</p>
+                    <p class="text-slate-300 text-sm font-light leading-relaxed">
+                        ป่าไม้เขียวขจี ทะเลหมอกหลังฝนตกสวยงามเป็นพิเศษ และนาขั้นบันไดป่าปงเปียงที่เขียวชอุ่ม เหมาะสำหรับสายธรรมชาติ
+                    </p>
+                </div>
+
+                <!-- Season 3: Summer & Culture -->
+                <div class="glass-hero-card p-8 rounded-3xl border border-white/10 hover:border-amber-500/50 transition-custom">
+                    <div class="text-amber-400 text-3xl mb-4">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ฤดูร้อน & ประเพณี (มี.ค. - เม.ย.)</h3>
+                    <p class="text-amber-300 text-xs font-medium mb-4">สัมผัสเทศกาลป๋าเวณีปี๋ใหม่เมือง</p>
+                    <p class="text-slate-300 text-sm font-light leading-relaxed">
+                        สัมผัสบรรยากาศสงกรานต์เชียงใหม่รอบคูเมือง ดื่มด่ำกับวัฒนธรรมล้านนา สรงน้ำพระ และประเพณีขนทรายเข้าวัด
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Travel Advice Banner -->
+            <div id="plan" class="mt-12 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base">การเดินทางในเชียงใหม่</h4>
+                        <p class="text-xs text-slate-400 mt-1 font-light">สามารถเช่ามอเตอร์ไซค์ รถยนต์ หรือใช้บริการรถแดง (รถสองแถว) ได้อย่างสะดวกสบายรอบเมือง</p>
+                    </div>
+                </div>
+                <button onclick="openPlanModal()" class="whitespace-nowrap bg-teal-500 hover:bg-teal-600 text-white text-xs font-semibold px-6 py-3 rounded-full transition-custom shadow-lg">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i> ขอคำแนะนำจัดทริป
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. Footer Section -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight text-white">CHIANG MAI</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed font-light">
+                        คู่มือแนะนำการท่องเที่ยวจังหวัดเชียงใหม่ รวบรวมสถานที่ยอดนิยม คาเฟ่ อาหารเหนือ และข้อมูลสำคัญสำหรับนักเดินทาง
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">เมนูแนะนำ</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#home" class="hover:text-teal-400 transition-custom">หน้าแรก</a></li>
+                        <li><a href="#about" class="hover:text-teal-400 transition-custom">รู้จักเชียงใหม่</a></li>
+                        <li><a href="#destinations" class="hover:text-teal-400 transition-custom">สถานที่ท่องเที่ยวยอดนิยม</a></li>
+                        <li><a href="#food-cafes" class="hover:text-teal-400 transition-custom">ร้านอาหาร & คาเฟ่</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Popular Places -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">ไฮไลท์ยอดฮิต</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#destinations" class="hover:text-teal-400 transition-custom">ดอยอินทนนท์</a></li>
+                        <li><a href="#destinations" class="hover:text-teal-400 transition-custom">วัดพระธาตุดอยสุเทพ</a></li>
+                        <li><a href="#destinations" class="hover:text-teal-400 transition-custom">หมู่บ้านแม่กำปอง</a></li>
+                        <li><a href="#destinations" class="hover:text-teal-400 transition-custom">ถนนคนเดินประตูท่าแพ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Social & Contact -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">ติดตามข่าวสาร</h4>
+                    <p class="text-xs text-slate-400 mb-4 font-light">รับข้อมูลโปรโมชั่นและสถานที่เที่ยวใหม่ๆ ก่อนใคร</p>
+                    <div class="flex gap-3 text-slate-300">
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-teal-600 hover:text-white flex items-center justify-center transition-custom text-sm">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-teal-600 hover:text-white flex items-center justify-center transition-custom text-sm">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-teal-600 hover:text-white flex items-center justify-center transition-custom text-sm">
+                            <i class="fa-brands fa-line"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500 font-light flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>&copy; 2026 Chiang Mai Travel Guide. Clean & Modern Minimalist Web Design.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-slate-400">ความเป็นส่วนตัว</a>
+                    <a href="#" class="hover:text-slate-400">ข้อกำหนดการใช้งาน</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Plan Trip Modal Component -->
+    <div id="plan-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative animate-fade-in">
+            <button onclick="closePlanModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">วางแผนเที่ยวเชียงใหม่</h3>
+                <p class="text-xs text-slate-500 mt-1">กรอกข้อมูลสั้นๆ เพื่อให้เราช่วยจัดแผนการเดินทางให้คุณ</p>
+            </div>
+            <form onsubmit="handlePlanSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อของคุณ</label>
+                    <input type="text" required placeholder="เช่น สมชาย ใจดี" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">จำนวนวันเดินทาง</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-500">
+                        <option>3 วัน 2 คืน (ยอดฮิต)</option>
+                        <option>2 วัน 1 คืน (เสาร์-อาทิตย์)</option>
+                        <option>4 วัน 3 คืน ขึ้นไป</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">สไตล์การท่องเที่ยวที่คุณชอบ</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-500">
+                        <option>ธรรมชาติ & ยอดดอย</option>
+                        <option>สายบุญ & วัฒนธรรม</option>
+                        <option>คาเฟ่ฮ็อปปิ้ง & ของกิน</option>
+                        <option>ผสมผสานทุกรูปแบบ</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 rounded-xl transition-custom text-sm mt-2 shadow-md">
+                    รับแผนการท่องเที่ยว
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm flex items-center gap-3 border border-slate-700">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-text">ส่งข้อมูลเรียบร้อยแล้ว!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Interactive Destination Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const destinationCards = document.querySelectorAll('.destination-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-teal-600', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+
+                // Add active class to clicked button
+                btn.classList.add('active', 'bg-teal-600', 'text-white');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+
+                const category = btn.getAttribute('data-category');
+
+                destinationCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Real-time Search Filter
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+
+            destinationCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 4. Plan Trip Modal Controls
+        const planModal = document.getElementById('plan-modal');
+
+        function openPlanModal() {
+            planModal.classList.remove('hidden');
+        }
+
+        function closePlanModal() {
+            planModal.classList.add('hidden');
+        }
+
+        function handlePlanSubmit(e) {
+            e.preventDefault();
+            closePlanModal();
+            showToast('รับข้อมูลเรียบร้อย! ทีมงานจะส่งแผนเที่ยวให้ทางอีเมล');
+        }
+
+        // 5. Custom Toast Notification
+        function showToast(text) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = text;
+            
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
